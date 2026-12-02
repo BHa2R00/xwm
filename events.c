@@ -1,7 +1,3 @@
-/* xwm - Minimalist Window Manager for X
- * Copyright (C) 1999-2009 Ciaran Anscomb <xwm@6809.org.uk>
- * see README for license and other details. */
-
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
@@ -56,15 +52,25 @@ static void handle_key_event(XKeyEvent *e) {
 			switch_vdesk(current_screen, KEY_TO_VDESK(key));
 			break;
 		case KEY_PREVDESK:
+
 			if (current_screen->vdesk > KEY_TO_VDESK(XK_0)) {
 				switch_vdesk(current_screen,
 						current_screen->vdesk - 1);
 			}
+			else
+			{
+				switch_vdesk(current_screen,KEY_TO_VDESK(XK_9));
+			}
 			break;
 		case KEY_NEXTDESK:
+
 			if (current_screen->vdesk < KEY_TO_VDESK(XK_9)) {
 				switch_vdesk(current_screen,
 						current_screen->vdesk + 1);
+			}
+			else
+			{
+				switch_vdesk(current_screen,KEY_TO_VDESK(XK_0));
 			}
 			break;
 #endif
@@ -148,6 +154,14 @@ static void handle_key_event(XKeyEvent *e) {
 #ifdef VWM
 		case KEY_FIX:
 			fix_client(c);
+			break;
+#endif
+#ifdef BACK_LIGHT
+		case KEY_BACK_LIGHT_UP:
+			spawn(opt_adj_bkl_1);
+			break;
+		case KEY_BACK_LIGHT_DOWN:
+			spawn(opt_adj_bkl_0);
 			break;
 #endif
 		default: break;
@@ -399,3 +413,4 @@ static int interruptibleXNextEvent(XEvent *event) {
 		}
 	}
 }
+

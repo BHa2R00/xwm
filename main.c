@@ -1,11 +1,8 @@
-/* xwm - Minimalist Window Manager for X
- * Copyright (C) 1999-2009 Ciaran Anscomb <xwm@6809.org.uk>
- * see README for license and other details. */
-
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <signal.h>
+#include <fcntl.h>
 #include <X11/cursorfont.h>
 #include "xwm.h"
 #include "log.h"
@@ -48,11 +45,14 @@ static const char   *opt_bg = DEF_BG;
 static const char   *opt_fc = DEF_FC;
 #endif
 unsigned int numlockmask = 0;
-//unsigned int grabmask1 = ControlMask|Mod1Mask;
 unsigned int grabmask1 = Mod1Mask;
 unsigned int grabmask2 = Mod1Mask;
 unsigned int altmask = ShiftMask;
 const char   *opt_term[3] = { DEF_TERM, DEF_TERM, NULL };
+#ifdef BACK_LIGHT
+const char   *opt_adj_bkl_1[3] = { "1adj_bkl", "1adj_bkl", NULL };
+const char   *opt_adj_bkl_0[3] = { "0adj_bkl", "0adj_bkl", NULL };
+#endif
 int          opt_bw = DEF_BW;
 #ifdef SNAP
 int          opt_snap = 0;
@@ -423,3 +423,4 @@ static unsigned int parse_modifiers(char *s) {
 	} while (tmp);
 	return ret;
 }
+

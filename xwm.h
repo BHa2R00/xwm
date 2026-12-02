@@ -1,7 +1,3 @@
-/* evilwm - Minimalist Window Manager for X
- * Copyright (C) 1999-2009 Ciaran Anscomb <evilwm@6809.org.uk>
- * see README for license and other details. */
-
 #include <X11/X.h>
 #include <X11/Xatom.h>
 #include <X11/Xlib.h>
@@ -13,6 +9,11 @@
 #endif
 #ifdef RANDR
 #include <X11/extensions/Xrandr.h>
+#endif
+
+#ifdef BACK_LIGHT
+#define BRIGHTNESS_PATH	"/sys/class/backlight/intel_backlight/brightness"
+#define BRIGHTNESS_MAX	700
 #endif
 
 #ifndef __GNUC__
@@ -46,7 +47,7 @@ typedef struct {
 #define DEF_BW          1
 #define DEF_FC          "blue"
 #define SPACE           3
-#define DEF_TERM        "grun"
+#define DEF_TERM        "dmenu_run"
 
 /* readability stuff */
 
@@ -199,6 +200,10 @@ extern unsigned int     grabmask1;
 extern unsigned int     grabmask2;
 extern unsigned int     altmask;
 extern const char       *opt_term[3];
+#ifdef BACK_LIGHT
+extern const char 	*opt_adj_bkl_1[3];
+extern const char 	*opt_adj_bkl_0[3];
+#endif
 extern int              opt_bw;
 #ifdef SNAP
 extern int              opt_snap;
@@ -272,3 +277,4 @@ void grab_keys_for_screen(ScreenInfo *s);
 void update_net_wm_desktop(Client *c);
 void update_net_wm_state(Client *c);
 #endif
+

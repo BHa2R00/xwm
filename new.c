@@ -1,7 +1,3 @@
-/* xwm - Minimalist Window Manager for X
- * Copyright (C) 1999-2007 Ciaran Anscomb <xwm@6809.org.uk>
- * see README for license and other details. */
-
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -408,3 +404,4 @@ static void debug_wm_normal_hints(XSizeHints *size) {
 	}
 }
 #endif
+

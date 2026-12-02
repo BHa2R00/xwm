@@ -1,7 +1,3 @@
-/* evilwm - Minimalist Window Manager for X
- * Copyright (C) 1999-2007 Ciaran Anscomb <evilwm@6809.org.uk>
- * see README for license and other details. */
-
 #ifndef __LOG_H__
 #define __LOG_H__
 
@@ -30,3 +26,4 @@
 #endif
 
 #endif  /* __LOG_H__ */
+

@@ -1,7 +1,3 @@
-/* xwm - Minimalist Window Manager for X
- * Copyright (C) 1999-2007 Ciaran Anscomb <xwm@6809.org.uk>
- * see README for license and other details. */
-
 #include <X11/Xproto.h>
 #include <stdlib.h>
 #include <stdarg.h>
@@ -14,7 +10,6 @@
 int need_client_tidy = 0;
 int ignore_xerror = 0;
 
-/* Now do this by fork()ing twice so we don't have to worry about SIGCHLDs */
 void spawn(const char *const cmd[]) {
 	ScreenInfo *current_screen = find_current_screen();
 	pid_t pid;
@@ -23,12 +18,7 @@ void spawn(const char *const cmd[]) {
 		putenv(current_screen->display);
 	if (!(pid = fork())) {
 		setsid();
-		switch (fork()) {
-			/* Expect compiler warnings because of half-broken SUS
-			 * execvp prototype:  "char *const argv[]" should have
-			 * been "const char *const argv[]", but the committee
-			 * favored legacy code over modern code, and modern
-			 * compilers bark at our extra const. (LD) */
+		switch (fork()) {	
 			case 0: execvp(cmd[0], cmd+1);
 			default: _exit(0);
 		}
@@ -72,3 +62,30 @@ int handle_xerror(Display *dsply, XErrorEvent *e) {
 	}
 	return 0;
 }
+
+#ifdef BACK_LIGHT
+/*void brightness(int ctl)
+{
+	char* buf=(char *) calloc(3, sizeof(char));
+	int b;
+	int fd=open(BRIGHTNESS_PATH, O_RDONLY);
+	read(fd, buf, 3);
+	close(fd);
+	fd=open(BRIGHTNESS_PATH, O_WRONLY);
+	b=atoi(buf);
+	if(ctl)
+	{
+		if(b <= 0) b=1;
+		if(b <= BRIGHTNESS_MAX) b=b*2;
+		if(b > BRIGHTNESS_MAX) b=BRIGHTNESS_MAX;
+	}
+	else
+	{
+		if(b >= 0) b=b/2;
+	}
+	sprintf(buf, "%d", b);
+	write(fd, buf, sizeof(buf));
+	close(fd);
+}*/
+#endif
+

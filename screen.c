@@ -1,7 +1,3 @@
-/* xwm - Minimalist Window Manager for X
- * Copyright (C) 1999-2007 Ciaran Anscomb <xwm@6809.org.uk>
- * see README for license and other details. */
-
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -404,8 +400,7 @@ void next(void) {
 	unhide(newc, RAISE);
 	select_client(newc);
 	setmouse(newc->window, 0, 0);
-	setmouse(newc->window, newc->width + newc->border - 1,
-			newc->height + newc->border - 1);
+	setmouse(newc->window, newc->width + newc->border - 1,newc->height + newc->border - 1);
 	discard_enter_events();
 }
 
@@ -488,11 +483,17 @@ static KeySym keys_to_grab[] = {
 	KEY_TOPLEFT, KEY_TOPRIGHT, KEY_BOTTOMLEFT, KEY_BOTTOMRIGHT,
 	KEY_LEFT, KEY_RIGHT, KEY_DOWN, KEY_UP,
 	KEY_LOWER, KEY_ALTLOWER, KEY_INFO, KEY_MAXVERT, KEY_MAX, KEY_MAXFIT
+#ifdef BACK_LIGHT
+	,KEY_BACK_LIGHT_UP, KEY_BACK_LIGHT_DOWN
+#endif
 };
 #define NUM_GRABS (int)(sizeof(keys_to_grab) / sizeof(KeySym))
 
 static KeySym alt_keys_to_grab[] = {
-	KEY_KILL, KEY_LEFT, KEY_RIGHT, KEY_DOWN, KEY_UP
+	KEY_KILL, KEY_LEFT, KEY_RIGHT, KEY_DOWN, KEY_UP,
+	KEY_PREVDESK, KEY_NEXTDESK,
+	KEY_TOPLEFT, KEY_BOTTOMLEFT,
+	KEY_TOPRIGHT, KEY_BOTTOMRIGHT
 };
 #define NUM_ALT_GRABS (int)(sizeof(alt_keys_to_grab) / sizeof(KeySym))
 
@@ -509,3 +510,4 @@ void grab_keys_for_screen(ScreenInfo *s) {
 	}
 	grab_keysym(s->root, grabmask2, KEY_NEXT);
 }
+
