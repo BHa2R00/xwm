@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install X11 development libraries
         run: |
@@ -23,7 +23,11 @@ jobs:
           set -o pipefail
           make clean
           if ! make 2>&1 | tee build.log; then
-            sed 's/^/::error::/' build.log
+            grep -E 'fatal error:|error:|undefined reference|collect2:|cannot find|No rule to make target|\*\*\*' build.log > diagnostics.log || true
+            if [ ! -s diagnostics.log ]; then
+              tail -n 10 build.log > diagnostics.log
+            fi
+            sed 's/^/::error::/' diagnostics.log
             exit 1
           fi
 
