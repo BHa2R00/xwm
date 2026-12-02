@@ -19,7 +19,13 @@ jobs:
           sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev
 
       - name: Build
-        run: make clean && make
+        run: |
+          set -o pipefail
+          make clean
+          if ! make 2>&1 | tee build.log; then
+            sed 's/^/::error::/' build.log
+            exit 1
+          fi
 
       - name: Smoke test
         run: ./xwm -V
