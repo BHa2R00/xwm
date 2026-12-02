@@ -18,8 +18,11 @@ void spawn(const char *const cmd[]) {
 		putenv(current_screen->display);
 	if (!(pid = fork())) {
 		setsid();
-		switch (fork()) {	
-			case 0: execvp(cmd[0], cmd+1);
+		switch (fork()) {
+			case 0:
+				/* execvp() does not modify argv, despite its legacy prototype. */
+				execvp(cmd[0], (char *const *)(cmd + 1));
+				/* fall through */
 			default: _exit(0);
 		}
 	}
